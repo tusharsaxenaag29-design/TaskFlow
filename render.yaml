@@ -1,0 +1,42 @@
+services:
+  # TaskFlow Express API Server
+  - type: web
+    name: taskflow-api
+    runtime: node
+    plan: free
+    buildCommand: cd taskflow/server && npm ci && npx prisma generate && npx prisma migrate deploy
+    startCommand: cd taskflow/server && npm start
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: taskflow-postgres
+          property: connectionString
+      - key: PORT
+        value: 5000
+      - key: CLIENT_URL
+        value: https://taskflow-client.vercel.app
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
+      - key: GROQ_MODEL_SUMMARY
+        value: llama-3.3-70b-versatile
+      - key: AI_ENABLED
+        value: "true"
+      - key: RATE_LIMIT_WINDOW_MS
+        value: 900000
+      - key: RATE_LIMIT_MAX
+        value: 300
+    healthCheckPath: /api/health
+
+databases:
+  # Managed PostgreSQL 15 Database
+  - name: taskflow-postgres
+    plan: free
+    databaseName: taskflow
+    user: postgres
+    postgresMajorVersion: 15

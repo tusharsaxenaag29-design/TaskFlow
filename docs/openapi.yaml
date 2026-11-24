@@ -1,0 +1,384 @@
+openapi: 3.0.3
+info:
+  title: TaskFlow REST API
+  description: AI-assisted team Kanban board and task management API specification.
+  version: 1.0.0
+servers:
+  - url: http://localhost:5000/api
+    description: Local development server
+paths:
+  /health:
+    get:
+      summary: Health check endpoint
+      description: Reports operational status and whether AI module is enabled.
+      responses:
+        '200':
+          description: Service healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: "ok" }
+                  aiEnabled: { type: boolean, example: true }
+                  timestamp: { type: string, format: date-time }
+
+  /auth/signup:
+    post:
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password, name]
+              properties:
+                email: { type: string, format: email, example: "alex@example.com" }
+                password: { type: string, minLength: 8, example: "Password123!" }
+                name: { type: string, minLength: 2, example: "Alex Rivera" }
+      responses:
+        '201':
+          description: User created
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+        '409':
+          $ref: '#/components/responses/ErrorResponse'
+
+  /auth/login:
+    post:
+      summary: Login with email and password
+      description: Returns JWT access token (15m) and sets httpOnly refresh token cookie (7d).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email, example: "demo@taskflow.com" }
+                password: { type: string, example: "demo1234" }
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  user:
+                    $ref: '#/components/schemas/User'
+                  token: { type: string, example: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." }
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+
+  /auth/refresh:
+    post:
+      summary: Rotate and refresh access token
+      description: Uses rotating SHA-256 hashed refresh token in cookie.
+      responses:
+        '200':
+          description: Token refreshed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token: { type: string }
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+
+  /auth/me:
+    get:
+      summary: Get current authenticated user
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Current user profile
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '401':
+          $ref: '#/components/responses/ErrorResponse'
+    patch:
+      summary: Update profile name or password
+      security:
+        - bearerAuth: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string }
+                currentPassword: { type: string }
+                newPassword: { type: string, minLength: 8 }
+      responses:
+        '200':
+          description: Profile updated
+        '400':
+          $ref: '#/components/responses/ErrorResponse'
+
+  /auth/logout:
+    post:
+      summary: Logout and revoke refresh tokens
+      responses:
+        '200':
+          description: Logged out and cookie cleared
+
+  /projects:
+    get:
+      summary: List user projects
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of projects the user is a member or owner of
+    post:
+      summary: Create a new project
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name: { type: string, minLength: 1, maxLength: 100 }
+                description: { type: string, maxLength: 500 }
+      responses:
+        '201':
+          description: Project created with 4 default columns
+
+  /projects/{id}:
+    get:
+      summary: Get project details with columns and tasks
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Project board data
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+    patch:
+      summary: Update project name or description (Owner only)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Project updated
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+    delete:
+      summary: Delete project (Owner only)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '204':
+          description: Project deleted
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+
+  /projects/{id}/stats:
+    get:
+      summary: Get project analytics and stats
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Dashboard stats payload
+
+  /projects/{id}/tasks:
+    get:
+      summary: List and filter project tasks
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+        - name: search
+          in: query
+          schema: { type: string }
+        - name: priority
+          in: query
+          schema: { type: string, enum: [LOW, MEDIUM, HIGH, URGENT] }
+        - name: assigneeId
+          in: query
+          schema: { type: string }
+        - name: label
+          in: query
+          schema: { type: string }
+        - name: sortBy
+          in: query
+          schema: { type: string, enum: [position, dueDate, priority, createdAt] }
+        - name: order
+          in: query
+          schema: { type: string, enum: [asc, desc] }
+      responses:
+        '200':
+          description: Filtered task list
+
+  /tasks/{id}/move:
+    patch:
+      summary: Move task within or across columns
+      description: Atomically updates positions of source and target column inside one transaction and logs TASK_MOVED activity.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [targetColumnId, newPosition]
+              properties:
+                targetColumnId: { type: integer }
+                newPosition: { type: integer, minimum: 0 }
+      responses:
+        '200':
+          description: Task moved successfully
+        '403':
+          $ref: '#/components/responses/ErrorResponse'
+
+  /ai/parse-task:
+    post:
+      summary: Parse natural language into structured task draft
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [projectId, text]
+              properties:
+                projectId: { type: integer }
+                text: { type: string, maxLength: 500 }
+      responses:
+        '200':
+          description: Parsed task draft
+        '503':
+          description: AI service unavailable
+
+  /ai/breakdown:
+    post:
+      summary: Break high-level goal into 4-8 subtasks
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [projectId, goal]
+              properties:
+                projectId: { type: integer }
+                goal: { type: string, maxLength: 300 }
+      responses:
+        '200':
+          description: List of subtasks
+
+  /ai/suggest:
+    post:
+      summary: Real-time priority and label suggestions
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [projectId, title]
+              properties:
+                projectId: { type: integer }
+                title: { type: string, maxLength: 200 }
+                description: { type: string, maxLength: 2000 }
+      responses:
+        '200':
+          description: Suggestions with reasoning
+
+  /ai/summary:
+    post:
+      summary: Generate weekly executive status summary
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [projectId]
+              properties:
+                projectId: { type: integer }
+      responses:
+        '200':
+          description: Summary with verified task IDs
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    User:
+      type: object
+      properties:
+        id: { type: integer }
+        email: { type: string, format: email }
+        name: { type: string }
+        avatarUrl: { type: string, nullable: true }
+
+    Error:
+      type: object
+      properties:
+        error: { type: string, example: "Forbidden" }
+        details:
+          type: array
+          items: { type: string }
+          example: ["You do not have permission to perform this action."]
+
+  responses:
+    ErrorResponse:
+      description: Standardized API error response
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'

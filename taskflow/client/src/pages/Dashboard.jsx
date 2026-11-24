@@ -150,7 +150,7 @@ export default function Dashboard() {
           </div>
           <div className="flex flex-wrap justify-center gap-3 text-xs mt-2">
             {(stats?.tasksByStatus || []).map((s, i) => (
-              <div key={s.columnId} className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
+              <div key={s.columnId || s.name || i} className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
                 <span
                   style={{ backgroundColor: STATUS_COLORS[i % STATUS_COLORS.length] }}
                   className="w-2.5 h-2.5 rounded-full"

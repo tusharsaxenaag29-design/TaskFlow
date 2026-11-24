@@ -1,0 +1,17 @@
+{
+  "name": "taskflow-root",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "taskflow/server",
+    "taskflow/client"
+  ],
+  "scripts": {
+    "server:install": "cd taskflow/server && npm install",
+    "server:dev": "cd taskflow/server && npm run dev",
+    "server:test": "cd taskflow/server && npm test",
+    "client:install": "cd taskflow/client && npm install",
+    "client:dev": "cd taskflow/client && npm run dev",
+    "client:test": "cd taskflow/client && npm run test"
+  }
+}

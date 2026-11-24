@@ -9,6 +9,7 @@ import projectRoutes from './routes/projectRoutes.js';
 import columnRoutes from './routes/columnRoutes.js';
 import taskRoutes from './routes/taskRoutes.js';
 import commentRoutes from './routes/commentRoutes.js';
+import aiRoutes from './routes/aiRoutes.js';
 
 const app = express();
 
@@ -49,6 +50,7 @@ app.use('/api/projects', projectRoutes);
 app.use('/api/columns', columnRoutes);
 app.use('/api/tasks', taskRoutes);
 app.use('/api/comments', commentRoutes);
+app.use('/api/ai', aiRoutes);
 
 // Catch-all 404 handler for unrecognized routes
 app.use((req, res) => {

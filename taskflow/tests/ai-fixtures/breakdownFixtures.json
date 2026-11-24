@@ -1,0 +1,113 @@
+[
+  {
+    "goal": "Launch landing page",
+    "output": {
+      "subtasks": [
+        { "title": "Write hero section copy", "description": "Compelling headline and call to action", "priority": "HIGH" },
+        { "title": "Design layout in Figma", "description": "Desktop and mobile mockups", "priority": "HIGH" },
+        { "title": "Build page in React", "description": "Clean modular Tailwind components", "priority": "MEDIUM" },
+        { "title": "Add signup form and validation", "description": "Email input with validation error states", "priority": "MEDIUM" },
+        { "title": "Run Lighthouse and fix performance", "description": "Ensure score above 90", "priority": "LOW" }
+      ]
+    }
+  },
+  {
+    "goal": "Implement User Authentication",
+    "output": {
+      "subtasks": [
+        { "title": "Define User and RefreshToken schema", "description": "Prisma models and migration", "priority": "HIGH" },
+        { "title": "Implement bcrypt password hashing", "description": "Salt rounds and verification", "priority": "HIGH" },
+        { "title": "Build JWT issue and refresh endpoint", "description": "Rotating refresh tokens in httpOnly cookies", "priority": "URGENT" },
+        { "title": "Create React login and signup pages", "description": "Form validation and store state update", "priority": "MEDIUM" }
+      ]
+    }
+  },
+  {
+    "goal": "Deliver Kanban Board Drag and Drop",
+    "output": {
+      "subtasks": [
+        { "title": "Setup @hello-pangea/dnd context", "description": "Columns and Droppable wrappers", "priority": "HIGH" },
+        { "title": "Implement optimistic state update in Zustand", "description": "Instant UI response on drag drop", "priority": "HIGH" },
+        { "title": "Build atomic task move endpoint", "description": "Transaction shifting positions", "priority": "HIGH" },
+        { "title": "Add Move-to dropdown for keyboard accessibility", "description": "Accessible alternative to mouse drag", "priority": "MEDIUM" }
+      ]
+    }
+  },
+  {
+    "goal": "Setup Project Dashboard Analytics",
+    "output": {
+      "subtasks": [
+        { "title": "Create stats aggregation queries", "description": "Count tasks by status, priority, and workload", "priority": "HIGH" },
+        { "title": "Build Status Donut Chart with Recharts", "description": "Visual distribution of column tasks", "priority": "MEDIUM" },
+        { "title": "Build Priority Bar Chart with Recharts", "description": "Low to Urgent workload overview", "priority": "MEDIUM" },
+        { "title": "Add Overdue Tasks list widget", "description": "Direct list of tasks needing intervention", "priority": "HIGH" }
+      ]
+    }
+  },
+  {
+    "goal": "Build AI Integration Module",
+    "output": {
+      "subtasks": [
+        { "title": "Configure Groq SDK client wrapper", "description": "10s timeout and strict response format", "priority": "HIGH" },
+        { "title": "Create contextBuilder without DB access", "description": "Strict prompt parameter filtering", "priority": "HIGH" },
+        { "title": "Build outputGuard with Zod validation", "description": "Single retry and 503 error handling", "priority": "HIGH" },
+        { "title": "Add rate limiter middleware for AI calls", "description": "30 calls per hour user limit", "priority": "MEDIUM" }
+      ]
+    }
+  },
+  {
+    "goal": "Configure Progressive Web App",
+    "output": {
+      "subtasks": [
+        { "title": "Add vite-plugin-pwa to client build", "description": "Service worker generation", "priority": "MEDIUM" },
+        { "title": "Create web manifest with app metadata", "description": "Name, start URL, theme colors", "priority": "MEDIUM" },
+        { "title": "Generate standard PWA icon assets", "description": "192x192 and 512x512 PNGs", "priority": "LOW" },
+        { "title": "Test offline fallback shell in browser", "description": "Verify cached assets load offline", "priority": "MEDIUM" }
+      ]
+    }
+  },
+  {
+    "goal": "Setup Automated CI/CD Pipeline",
+    "output": {
+      "subtasks": [
+        { "title": "Create GitHub Actions ci.yml workflow", "description": "Triggers on push and pull request", "priority": "HIGH" },
+        { "title": "Configure npm audit check in CI", "description": "Ensure zero high severity findings", "priority": "MEDIUM" },
+        { "title": "Run Jest API test suite against Postgres service", "description": "Automated backend regression tests", "priority": "HIGH" },
+        { "title": "Run Vitest UI component test suite", "description": "Frontend regression tests", "priority": "HIGH" }
+      ]
+    }
+  },
+  {
+    "goal": "Conduct Security Hardening Pass",
+    "output": {
+      "subtasks": [
+        { "title": "Audit Helmet HTTP security headers", "description": "XSS, framing, and CSP options", "priority": "HIGH" },
+        { "title": "Lock down CORS to client origin only", "description": "Block foreign browser origins", "priority": "HIGH" },
+        { "title": "Verify RBAC 403 test on every endpoint", "description": "Ensure no leaked routes", "priority": "URGENT" },
+        { "title": "Test prompt injection safety in AI layer", "description": "Delimited blocks and plain-text handling", "priority": "HIGH" }
+      ]
+    }
+  },
+  {
+    "goal": "Optimize Mobile Experience for 360px",
+    "output": {
+      "subtasks": [
+        { "title": "Make board columns scroll horizontally on mobile", "description": "Smooth swipe scrolling", "priority": "HIGH" },
+        { "title": "Convert sidebar to slide-out drawer menu", "description": "Hamburger toggle on phone screens", "priority": "HIGH" },
+        { "title": "Configure touch long-press drag threshold", "description": "Differentiate scroll from card drag", "priority": "MEDIUM" },
+        { "title": "Verify form modals fit 360px viewport", "description": "No horizontal clipping or overflow", "priority": "MEDIUM" }
+      ]
+    }
+  },
+  {
+    "goal": "Prepare Academic Demo and Final Report",
+    "output": {
+      "subtasks": [
+        { "title": "Seed realistic demo data with 60 tasks", "description": "Across 3 projects and 4 columns", "priority": "HIGH" },
+        { "title": "Verify demo@taskflow.com credentials", "description": "Clean login workflow for evaluators", "priority": "HIGH" },
+        { "title": "Draft final architecture report", "description": "Document schema, RBAC, AI design", "priority": "MEDIUM" },
+        { "title": "Record video walkthrough of all 4 AI features", "description": "Show human-in-the-loop review", "priority": "LOW" }
+      ]
+    }
+  }
+]

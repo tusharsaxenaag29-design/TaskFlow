@@ -1,0 +1,112 @@
+[
+  {
+    "input": "Fix login bug, high priority, assign to Tushar Saxena, due Friday",
+    "output": {
+      "title": "Fix login bug",
+      "description": null,
+      "priority": "HIGH",
+      "assigneeName": "Tushar Saxena",
+      "dueDate": "2026-11-27",
+      "labels": ["Bug"]
+    }
+  },
+  {
+    "input": "Design responsive navigation bar for mobile by tomorrow, urgent",
+    "output": {
+      "title": "Design responsive navigation bar for mobile",
+      "description": "Ensure mobile viewport responsiveness",
+      "priority": "URGENT",
+      "assigneeName": null,
+      "dueDate": "2026-11-25",
+      "labels": ["Design", "Feature"]
+    }
+  },
+  {
+    "input": "Write documentation for authentication endpoints, low priority",
+    "output": {
+      "title": "Write documentation for authentication endpoints",
+      "description": "Document auth routes and JWT headers",
+      "priority": "LOW",
+      "assigneeName": null,
+      "dueDate": null,
+      "labels": ["Docs"]
+    }
+  },
+  {
+    "input": "Configure Docker database container and seed script",
+    "output": {
+      "title": "Configure Docker database container and seed script",
+      "description": null,
+      "priority": "MEDIUM",
+      "assigneeName": null,
+      "dueDate": null,
+      "labels": ["Feature"]
+    }
+  },
+  {
+    "input": "Refactor task move transaction to prevent race conditions",
+    "output": {
+      "title": "Refactor task move transaction to prevent race conditions",
+      "description": "Ensure atomic position reordering",
+      "priority": "HIGH",
+      "assigneeName": null,
+      "dueDate": null,
+      "labels": ["Bug"]
+    }
+  },
+  {
+    "input": "Create PWA manifest and splash screen icons",
+    "output": {
+      "title": "Create PWA manifest and splash screen icons",
+      "description": "Provide 192px and 512px icons",
+      "priority": "MEDIUM",
+      "assigneeName": null,
+      "dueDate": null,
+      "labels": ["Design"]
+    }
+  },
+  {
+    "input": "Set up GitHub Actions CI workflow for test and build",
+    "output": {
+      "title": "Set up GitHub Actions CI workflow for test and build",
+      "description": "Automated pipeline for test verification",
+      "priority": "HIGH",
+      "assigneeName": null,
+      "dueDate": null,
+      "labels": ["Feature"]
+    }
+  },
+  {
+    "input": "Conduct WCAG AA accessibility audit on kanban board",
+    "output": {
+      "title": "Conduct WCAG AA accessibility audit on kanban board",
+      "description": "Run axe and verify contrast ratios",
+      "priority": "MEDIUM",
+      "assigneeName": null,
+      "dueDate": null,
+      "labels": ["Docs"]
+    }
+  },
+  {
+    "input": "urgent: update README by tomorrow",
+    "output": {
+      "title": "Update README",
+      "description": null,
+      "priority": "URGENT",
+      "assigneeName": null,
+      "dueDate": "2026-11-25",
+      "labels": ["Docs", "Urgent"]
+    }
+  },
+  {
+    "input": "Riya to fix navbar on mobile, next Mon",
+    "output": {
+      "title": "Fix navbar on mobile",
+      "description": null,
+      "priority": "MEDIUM",
+      "assigneeName": "Riya",
+      "dueDate": "2026-11-30",
+      "labels": ["Bug"]
+    }
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "title": "Fix crash when user submits invalid password",
+    "description": "Server throws unhandled rejection on null bcrypt hash",
+    "output": { "priority": "URGENT", "labels": ["Bug"], "reason": "Crash bug on core auth route requires immediate remediation" }
+  },
+  {
+    "title": "Design dark mode color tokens in Tailwind",
+    "description": "Provide matching neutral palettes for background and cards",
+    "output": { "priority": "MEDIUM", "labels": ["Design"], "reason": "Visual theming enhancement" }
+  },
+  {
+    "title": "Write comprehensive API reference documentation",
+    "description": "Cover all REST routes, schemas, and error responses",
+    "output": { "priority": "LOW", "labels": ["Docs"], "reason": "Non-blocking documentation task" }
+  },
+  {
+    "title": "Add bulk task creation endpoint for subtasks",
+    "description": "Create multiple tasks in a single database transaction",
+    "output": { "priority": "HIGH", "labels": ["Feature"], "reason": "Core requirement for AI breakdown workflow" }
+  },
+  {
+    "title": "Database connection times out under heavy load",
+    "description": "Connection pool exhausted during concurrent requests",
+    "output": { "priority": "URGENT", "labels": ["Bug"], "reason": "Infrastructure failure impacting uptime" }
+  },
+  {
+    "title": "Create reusable EmptyState component for boards",
+    "description": "Show welcoming graphic when column has zero tasks",
+    "output": { "priority": "LOW", "labels": ["Design"], "reason": "UI polish for empty state handling" }
+  },
+  {
+    "title": "Configure Jest test coverage thresholds",
+    "description": "Require minimum 70% coverage on core backend routes",
+    "output": { "priority": "MEDIUM", "labels": ["Docs"], "reason": "Testing quality assurance standard" }
+  },
+  {
+    "title": "Implement weekly summary generator on dashboard",
+    "description": "Executive report summarizing completed and overdue items",
+    "output": { "priority": "HIGH", "labels": ["Feature"], "reason": "Key planned feature for project reporting" }
+  },
+  {
+    "title": "Fix date format parsing in Safari browser",
+    "description": "Date constructor fails on ISO strings without hyphens in Safari",
+    "output": { "priority": "HIGH", "labels": ["Bug"], "reason": "Cross-browser compatibility issue affecting iPhone users" }
+  },
+  {
+    "title": "Update project synopsis with RACI matrix table",
+    "description": "Include semester team roles and responsibilities",
+    "output": { "priority": "LOW", "labels": ["Docs"], "reason": "Academic documentation update" }
+  }
+]

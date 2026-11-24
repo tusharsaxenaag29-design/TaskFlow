@@ -5,6 +5,10 @@ import cookieParser from 'cookie-parser';
 import { config } from './config/index.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import authRoutes from './routes/authRoutes.js';
+import projectRoutes from './routes/projectRoutes.js';
+import columnRoutes from './routes/columnRoutes.js';
+import taskRoutes from './routes/taskRoutes.js';
+import commentRoutes from './routes/commentRoutes.js';
 
 const app = express();
 
@@ -39,6 +43,12 @@ app.get('/api/health', (req, res) => {
 
 // Authentication routes
 app.use('/api/auth', authRoutes);
+
+// Core application routes
+app.use('/api/projects', projectRoutes);
+app.use('/api/columns', columnRoutes);
+app.use('/api/tasks', taskRoutes);
+app.use('/api/comments', commentRoutes);
 
 // Catch-all 404 handler for unrecognized routes
 app.use((req, res) => {

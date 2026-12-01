@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Layout, LogIn, AlertCircle, Loader2, Eye, EyeOff } from 'lucide-react';
 import { useAuthStore } from '../store/authStore.js';
+import AnimatedBackground from '../components/AnimatedBackground.jsx';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -48,9 +49,10 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-between p-4 bg-slate-50 dark:bg-slate-950">
-      <div className="flex-1 flex items-center justify-center">
-        <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-800 p-8 space-y-6">
+    <div className="relative min-h-screen flex flex-col justify-between p-4 bg-slate-50 dark:bg-slate-950 overflow-hidden">
+      <AnimatedBackground variant="auth" />
+      <div className="relative z-10 flex-1 flex items-center justify-center">
+        <div className="w-full max-w-md bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl rounded-2xl shadow-xl border border-slate-200/80 dark:border-slate-800/80 p-8 space-y-6">
           {/* Brand Header */}
           <div className="text-center space-y-2">
             <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-indigo-600 text-white shadow-md mb-2">

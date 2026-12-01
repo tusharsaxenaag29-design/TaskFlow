@@ -154,7 +154,7 @@ export default function Board() {
       </div>
 
       {/* Kanban DragDropContext Columns Area - Responsive Grid (No Horizontal Scroll) */}
-      <div className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden p-4 sm:p-5 bg-slate-50/50 dark:bg-slate-950">
+      <div className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden p-4 sm:p-5 bg-transparent">
         <DragDropContext onDragEnd={onDragEnd}>
           <div
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 lg:h-full min-w-0"

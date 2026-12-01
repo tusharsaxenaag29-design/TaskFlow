@@ -9,6 +9,65 @@
   }
 }
 
+@keyframes blobDriftSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(36px, 24px, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(-24px, 42px, 0) scale(0.95);
+  }
+}
+
+@keyframes blobDriftReverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(-40px, 30px, 0) scale(1.05);
+  }
+  66% {
+    transform: translate3d(24px, -28px, 0) scale(0.94);
+  }
+}
+
+@keyframes blobFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -36px, 0) scale(1.07);
+  }
+}
+
+.animate-blob-slow {
+  animation: blobDriftSlow 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-blob-reverse {
+  animation: blobDriftReverse 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-blob-float {
+  animation: blobFloat 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-blob-slow,
+  .animate-blob-reverse,
+  .animate-blob-float {
+    animation: none;
+  }
+}
+
 /* Subtle custom scrollbars for internal scroll containers */
 * {
   scrollbar-width: thin;

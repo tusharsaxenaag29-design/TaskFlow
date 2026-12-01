@@ -6,15 +6,16 @@ services:
     plan: free
     buildCommand: cd taskflow/server && npm ci && npx prisma generate && npx prisma migrate deploy
     startCommand: cd taskflow/server && npm start
+    healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL
-        fromDatabase:
-          name: taskflow-postgres
-          property: connectionString
+        sync: false
+      - key: DIRECT_URL
+        sync: false
       - key: PORT
         value: 5000
       - key: CLIENT_URL
-        value: https://taskflow-client.vercel.app
+        sync: false
       - key: NODE_ENV
         value: production
       - key: JWT_ACCESS_SECRET
@@ -29,16 +30,29 @@ services:
         value: llama-3.3-70b-versatile
       - key: AI_ENABLED
         value: "true"
+      - key: AI_RATE_LIMIT_PER_HOUR
+        value: 30
+      - key: SERVE_DOCS
+        value: "false"
       - key: RATE_LIMIT_WINDOW_MS
         value: 900000
       - key: RATE_LIMIT_MAX
         value: 300
-    healthCheckPath: /api/health
 
-databases:
-  # Managed PostgreSQL 15 Database
-  - name: taskflow-postgres
-    plan: free
-    databaseName: taskflow
-    user: postgres
-    postgresMajorVersion: 15
+  # TaskFlow React Frontend (Static Site)
+  - type: web
+    name: taskflow-client
+    runtime: static
+    buildCommand: cd taskflow/client && npm install && npm run build
+    staticPublishPath: taskflow/client/dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /sw.js
+        name: Cache-Control
+        value: no-cache
+    envVars:
+      - key: VITE_API_URL
+        sync: false

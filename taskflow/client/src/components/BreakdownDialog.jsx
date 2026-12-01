@@ -26,7 +26,7 @@ export default function BreakdownDialog({ onClose }) {
       setSelectedIndices(generated.map((_, i) => i));
       setHasGenerated(true);
     } catch (err) {
-      console.error(err);
+      toast.error('Unable to break down goal. Please try again.');
     }
   };
 
@@ -75,7 +75,7 @@ export default function BreakdownDialog({ onClose }) {
 
       onClose();
     } catch (err) {
-      console.error('Failed to add bulk subtasks:', err);
+      toast.error('Failed to create subtasks on the board.');
     } finally {
       setIsSaving(false);
     }

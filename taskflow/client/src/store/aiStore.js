@@ -57,7 +57,7 @@ export const useAiStore = create((set) => ({
       return res.data;
     } catch (err) {
       // Suggestions fail silently without blocking form typing
-      console.warn('Smart suggestions unavailable:', err);
+      set({ suggestions: null });
     }
   },
 

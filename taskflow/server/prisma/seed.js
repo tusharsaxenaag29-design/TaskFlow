@@ -3,6 +3,11 @@ import bcrypt from 'bcryptjs';
 
 const prisma = new PrismaClient();
 
+if (process.env.NODE_ENV === 'production') {
+  console.error('ERROR: Database seed script is restricted to local development and cannot run when NODE_ENV=production.');
+  process.exit(1);
+}
+
 async function main() {
   console.log('Clearing existing data...');
   await prisma.refreshToken.deleteMany({});

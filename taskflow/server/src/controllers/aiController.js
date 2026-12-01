@@ -14,7 +14,7 @@ import { summarySchema } from '../ai/schemas/summarySchema.js';
 import { zodTaskDraft, zodBreakdown, zodSuggest, zodSummary } from '../validators/ai.js';
 
 const checkAiEnabled = () => {
-  if (!config.ai.enabled) {
+  if (!config.ai.enabled || (!config.ai.apiKey && process.env.NODE_ENV !== 'test')) {
     const err = new Error('AI features are currently disabled');
     err.status = 503;
     err.error = 'AI unavailable';

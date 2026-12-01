@@ -4,6 +4,7 @@ import { Plus, FolderKanban, Users, CheckSquare, ArrowRight, X } from 'lucide-re
 import { useProjectStore } from '../store/projectStore.js';
 import Skeleton from '../components/Skeleton.jsx';
 import EmptyState from '../components/EmptyState.jsx';
+import { toast } from '../store/toastStore.js';
 
 export default function Projects() {
   const { projects, fetchProjects, createProject, isLoading } = useProjectStore();
@@ -27,7 +28,7 @@ export default function Projects() {
       setDescription('');
       setShowCreateModal(false);
     } catch (err) {
-      console.error(err);
+      toast.error('Failed to create project.');
     } finally {
       setSubmitting(false);
     }
@@ -69,8 +70,8 @@ export default function Projects() {
         </div>
       ) : projects.length === 0 ? (
         <EmptyState
-          title="No projects yet"
-          description="Create your first team project to get started with TaskFlow."
+          title="Create your first project"
+          description="Welcome to TaskFlow! Create a project to start organizing tasks, collaborating with your team, and drafting with AI."
           action={
             <button
               type="button"

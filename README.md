@@ -1,226 +1,170 @@
-# TaskFlow - AI-Assisted Team Kanban Board
+# TaskFlow
 
-TaskFlow is a collaborative project management and Kanban system featuring AI assistance powered by Groq LLMs. Built with Node.js, Express, PostgreSQL, Prisma, React, Vite, and Tailwind CSS.
+> Collaborative Kanban project management with AI-powered task assistance.
 
----
-
-## 🚀 Features
-
-- **Interactive Kanban Board**: Drag-and-drop tasks across columns with optimistic UI updates and instant server-side rollback on error.
-- **Accessibility First**: WCAG AA contrast compliant, accessible form labels, keyboard navigation, and "Move to..." card shortcuts for screen readers.
-- **Role-Based Access Control (RBAC)**:
-  - **OWNER**: Full administrative privileges over projects, columns, members, labels, and all tasks.
-  - **MEMBER**: Create tasks, move cards, comment, and delete only tasks they authored.
-- **Atomic Position Management**: Concurrent card reordering within single Prisma database transactions.
-- **Isolated AI Module (Groq LLM)**:
-  - **Quick-Add (`/ai/parse-task`)**: Natural language to structured tasks with priority, column, assignee matching, and relative date calculation.
-  - **Goal Breakdown (`/ai/breakdown`)**: Decomposes high-level milestones into 4–8 actionable subtasks with a 10-second Undo toast.
-  - **Smart Suggestions (`/ai/suggest`)**: Real-time debounce priority and project-scoped label suggestions.
-  - **Weekly Summary (`/ai/summary`)**: Executive status briefings with validated project task references.
-  - **Safe Design**: Strict JSON schema output guards, prompt-injection isolation, rate limiting (30/user/hr), and graceful fallback to manual task creation if AI is offline or disabled.
-- **Progressive Web App (PWA)**: Offline application shell, installable on mobile and desktop via Service Worker.
+TaskFlow is a full-stack web application that lets teams manage work on interactive Kanban boards. Members drag-and-drop tasks, track progress on a live dashboard, and optionally use Groq LLM AI to parse natural-language tasks, break goals into subtasks, and generate weekly status summaries. The AI is optional — the app runs fully without it.
 
 ---
 
-## 🛠️ Technology Stack
+## Features
 
-### Client
-- **Framework**: React 18 + Vite
-- **Styling**: Tailwind CSS (Light / Dark theme support)
-- **State Management**: Zustand
-- **Drag and Drop**: `@hello-pangea/dnd`
-- **Charts**: Recharts
-- **HTTP Client**: Axios with automatic in-memory token refresh rotation
-- **PWA**: `vite-plugin-pwa`
-
-### Server
-- **Runtime**: Node.js 20 (ES Modules)
-- **Framework**: Express
-- **Database & ORM**: PostgreSQL 15+ & Prisma
-- **Validation**: Zod
-- **Security**: Helmet, CORS, bcrypt, JWT (15-min access token + 7-day SHA-256 hashed rotating refresh token in `httpOnly` cookie)
-- **Rate Limiting**: `express-rate-limit` (5 logins/min, 30 AI requests/hr, 5 summaries/hr)
-- **AI Engine**: `groq-sdk` (`llama-3.3-70b-versatile`)
+- **Kanban boards** — Drag-and-drop tasks across columns with optimistic UI and atomic server-side position management.
+- **Role-based access control** — OWNER: full project admin; MEMBER: create tasks, comment, delete own tasks.
+- **AI task assistance** (requires Groq API key)
+  - **Quick-Add** — Describe a task in natural language; AI returns structured fields (title, priority, column, assignee, due date).
+  - **Goal Breakdown** — Decompose a milestone into 4–8 actionable subtasks with a 10-second Undo toast.
+  - **Smart Suggestions** — Real-time priority and label suggestions while you type.
+  - **Weekly Summary** — Executive status brief referencing only real project tasks.
+- **Dashboard & Analytics** — Task counts by status, priority distribution, member workload, overdue tasks (Recharts).
+- **Activity log** — Append-only, paginated audit trail of every project action.
+- **PWA** — Installable on mobile and desktop, offline application shell via Service Worker.
+- **Dark / Light theme** — System preference detected, user toggle persisted.
+- **Security** — JWT access tokens (15 min) + rotating httpOnly refresh tokens (7 days, SHA-256 hashed in DB), Helmet, CORS, Zod validation, structured error logging.
 
 ---
 
-## 📋 Prerequisites
+## Tech Stack
 
-- **Node.js**: v20.x or later
-- **PostgreSQL**: v15.x or later
-- **npm**: v9.x or later
-- **Groq API Key** *(Optional - task management operates fully without AI)*
+| Layer | Technologies |
+|---|---|
+| **Client** | React 18 · Vite · Tailwind CSS · Zustand · @hello-pangea/dnd · Recharts · Axios · vite-plugin-pwa |
+| **Server** | Node.js 20 · Express · Prisma · PostgreSQL 15+ · Zod · JWT · bcrypt · Helmet · express-rate-limit · groq-sdk |
+| **Tests** | Jest + Supertest (API · 54 tests) · Vitest + React Testing Library + axe-core (UI · 16 tests) · k6 (load) |
+| **Infra** | Render (API + DB) · Vercel (client) · GitHub Actions CI |
 
 ---
 
-## ⚡ Quick Start & Installation
+## Local Development
 
-Follow these exact steps from Section 12 of the documentation to run the project from a fresh clone:
+### Prerequisites
 
-### 1. Database Setup
-Ensure PostgreSQL is running locally on port `5432`:
+- Node.js v20+
+- PostgreSQL 15+ running locally on port 5432
+- npm v9+
+
+### Setup
+
 ```bash
-# Verify PostgreSQL is active and create database
+# 1. Clone
+git clone <repo-url>
+cd TaskFlow
+
+# 2. Create the local database
 createdb -U postgres taskflow
-```
 
-### 2. Server Setup & Database Migration
-```bash
+# 3. Server
 cd taskflow/server
-
-# Install dependencies
 npm install
-
-# Configure environment variables
-cp .env.example .env
-
-# Generate Prisma client and run initial migration
+cp .env.example .env          # fill in DATABASE_URL for local PG (see .env.example)
 npx prisma generate
 npx prisma migrate deploy
+npm run seed:dev              # loads demo data (blocked in production)
+npm run dev                   # starts on http://localhost:5000
 
-# Seed database with demo accounts, projects, and tasks
-node prisma/seed.js
-
-# Start backend server (runs on http://localhost:5000)
-npm run dev
-```
-
-### 3. Client Setup & Launch
-Open a new terminal session:
-```bash
+# 4. Client (new terminal)
 cd taskflow/client
-
-# Install dependencies
 npm install
-
-# Configure environment variables
-cp .env.example .env
-
-# Start frontend application (runs on http://localhost:5173)
-npm run dev
+cp .env.example .env          # set VITE_API_URL=http://localhost:5000/api
+npm run dev                   # starts on http://localhost:5173
 ```
 
-Visit **http://localhost:5173** in your browser.
+Open **http://localhost:5173**.
+
+### Demo login (local only)
+
+| Email | Password | Role |
+|---|---|---|
+| `demo@taskflow.com` | `demo1234` | Owner of *Alpha Platform*, Member of *Beta Mobile App* & *Design System* |
+| `alice@taskflow.com` | `demo1234` | Member of *Alpha Platform* |
+| `bob@taskflow.com` | `demo1234` | Member of *Alpha Platform* |
+
+> These accounts are created by `npm run seed:dev`. They are not available in production and are not shown anywhere in the app UI.
 
 ---
 
-## 🔑 Demo Account Credentials
-
-The database seed provides pre-configured projects, columns, tasks, labels, and activity:
-
-| Role | Email | Password | Access |
-|---|---|---|---|
-| **Demo User** | `demo@taskflow.com` | `demo1234` | Owner of *Alpha Platform*, Member of *Beta Mobile App* & *Design System* |
-| **Team Member** | `alice@taskflow.com` | `demo1234` | Member of *Alpha Platform* |
-| **Team Member** | `bob@taskflow.com` | `demo1234` | Member of *Alpha Platform* |
-
-> 💡 *Click the **"GLA Demo Account"** quick-fill button on the login screen to sign in instantly.*
-
----
-
-## ⚙️ Environment Variables
+## Environment Variables
 
 ### Server (`taskflow/server/.env`)
 
-| Variable | Required | Default / Example | Description |
+| Variable | Required | Default | Description |
 |---|---|---|---|
-| `DATABASE_URL` | Yes | `postgresql://postgres:postgres@localhost:5432/taskflow` | PostgreSQL connection URL |
-| `JWT_ACCESS_SECRET` | Yes | `min-32-character-random-secret` | Secret for 15-minute access JWT |
-| `JWT_REFRESH_SECRET` | Yes | `min-32-character-random-secret` | Secret for rotating refresh JWT |
-| `PORT` | No | `5000` | Express server port |
-| `CLIENT_URL` | No | `http://localhost:5173` | Allowed origin for CORS & cookie credentials |
-| `GROQ_API_KEY` | No | `gsk_...` | Groq API key for AI features |
-| `GROQ_MODEL` | No | `llama-3.3-70b-versatile` | Model for parsing, breakdown, suggestions |
-| `GROQ_MODEL_SUMMARY` | No | `llama-3.3-70b-versatile` | Model for project weekly summaries |
-| `AI_ENABLED` | No | `true` | Toggle AI features (returns 503 if false) |
-| `AI_RATE_LIMIT_PER_HOUR`| No | `30` | Max AI requests per user per hour |
+| `DATABASE_URL` | Yes | — | Neon pooled connection string (`*-pooler.*?sslmode=require`) or local PG URL |
+| `DIRECT_URL` | Prod only | falls back to `DATABASE_URL` | Neon direct (non-pooled) URL for Prisma migrations |
+| `JWT_ACCESS_SECRET` | Yes | — | ≥ 32 random chars. In production must not contain placeholder text. |
+| `JWT_REFRESH_SECRET` | Yes | — | ≥ 32 random chars. Same constraint. |
+| `PORT` | No | `5000` | Express listen port |
+| `CLIENT_URL` | Yes (prod) | `http://localhost:5173` | Allowed CORS origin and cookie domain |
+| `NODE_ENV` | No | `development` | Set to `production` on host |
+| `GROQ_API_KEY` | No | — | Groq API key. If empty, AI features return 503; rest of app works normally. |
+| `GROQ_MODEL` | No | `llama-3.3-70b-versatile` | Model for parse-task, breakdown, suggest |
+| `GROQ_MODEL_SUMMARY` | No | `llama-3.3-70b-versatile` | Model for weekly summary |
+| `AI_ENABLED` | No | `true` | Set `false` to disable AI routes without removing the key |
+| `AI_RATE_LIMIT_PER_HOUR` | No | `30` | Max AI calls per user per hour |
+| `SERVE_DOCS` | No | `false` | Set `true` to expose `/api/docs/openapi.yaml` |
 
 ### Client (`taskflow/client/.env`)
 
-| Variable | Required | Default / Example | Description |
-|---|---|---|---|
-| `VITE_API_URL` | Yes | `http://localhost:5000/api` | Base URL for backend Express API |
+| Variable | Required | Description |
+|---|---|---|
+| `VITE_API_URL` | Yes | Full URL to the Express API, e.g. `http://localhost:5000/api` or `https://taskflow-api.onrender.com/api` |
 
 ---
 
-## 🧪 Testing Suite
+## Testing
 
-### 1. Server API & Security Tests (Jest + Supertest)
-Runs 54 automated integration tests covering authentication, token rotation, project & task RBAC (every protected route has a 403 test), concurrent card moves, and AI mock validation:
 ```bash
+# API integration tests (54 tests — auth, RBAC, task moves, AI mock)
 cd taskflow/server
 npm test
-```
 
-### 2. Client Unit & Accessibility Tests (Vitest + React Testing Library + axe-core)
-Runs 16 component tests including drag-and-drop rendering, task creation/editing modal, AI dialogs, filter toolbar, and automated WCAG AA axe accessibility audits on Login, Board, and Dashboard:
-```bash
+# UI unit + accessibility tests (16 tests — components, axe-core WCAG AA)
 cd taskflow/client
 npm test
-```
 
-### 3. k6 Load Testing
-Simulates 20 Virtual Users over 30 seconds testing board loading, task listing, and stats aggregation under load (asserting p95 < 1000ms):
-```bash
-# Requires k6 installed: https://k6.io
+# k6 load test (requires k6: https://k6.io)
+# 20 VUs · 30 s · asserts p95 < 1 000 ms
 k6 run taskflow/tests/load/k6-script.js
 ```
 
 ---
 
-## 📦 Project Structure
+## Deployment
 
-```
-TaskFlow/
-├── .github/
-│   └── workflows/
-│       └── ci.yml             # GitHub Actions CI (lint, audit, migrations, API & UI tests)
-├── docs/
-│   ├── ASSUMPTIONS.md         # Documented design decisions and assumptions
-│   ├── openapi.yaml           # OpenAPI 3.0 API Specification
-│   ├── TaskFlow_Full_Project_Documentation.pdf
-│   └── TaskFlow_Project_Synopsis.pdf
-├── render.yaml                # Render Blueprint (Web service + PostgreSQL database)
-├── taskflow/
-│   ├── client/                # React + Vite Frontend
-│   │   ├── public/            # PWA icons & manifest assets
-│   │   ├── src/
-│   │   │   ├── components/    # Reusable UI (Column, TaskCard, TaskModal, QuickAddBar, etc.)
-│   │   │   ├── hooks/         # Custom hooks (useBoardDnd, useSuggestions, useTheme)
-│   │   │   ├── pages/         # Views (Login, Signup, Projects, Board, Dashboard, Activity)
-│   │   │   ├── store/         # Zustand stores (auth, project, AI, theme, toast)
-│   │   │   └── services/      # Axios API client with 401 token refresh queue
-│   │   ├── vercel.json        # Vercel deployment rewrite rules
-│   │   └── vite.config.js     # Vite + PWA + Vitest config
-│   ├── server/                # Express + Prisma Backend
-│   │   ├── prisma/
-│   │   │   ├── schema.prisma  # 9 PostgreSQL tables, enums, cascades, indexes
-│   │   │   ├── migrations/    # Versioned SQL migrations
-│   │   │   └── seed.js        # Realistic demo seed data
-│   │   ├── src/
-│   │   │   ├── ai/            # Isolated Groq AI module (guard, prompts, context builder)
-│   │   │   ├── controllers/   # Express route handlers
-│   │   │   ├── middleware/    # auth, requireRole, validate (Zod), rateLimit, errorHandler
-│   │   │   ├── routes/        # Modular API routes
-│   │   │   └── app.js         # Central Express application config
-│   └── tests/
-│       ├── ai-fixtures/       # Recorded Groq responses for deterministic tests
-│       ├── api/               # Supertest API suites (auth, projects/tasks, AI)
-│       └── load/              # k6 load test script (20 VUs, p95 < 1s)
-└── README.md
-```
+### Render (API + managed PostgreSQL)
+
+1. Push to GitHub.
+2. Create a **New Blueprint** on [Render](https://render.com) pointing to this repo — `render.yaml` configures the Node.js service and PostgreSQL 15 database automatically.
+3. Set the following environment variables in the Render dashboard (secrets that cannot be in `render.yaml`):
+
+| Variable | Notes |
+|---|---|
+| `DATABASE_URL` | Neon pooled connection string — or leave as the Render-managed PG URL auto-injected by the blueprint |
+| `DIRECT_URL` | Neon direct connection string for `prisma migrate deploy` |
+| `JWT_ACCESS_SECRET` | Generate: `openssl rand -hex 32` |
+| `JWT_REFRESH_SECRET` | Generate: `openssl rand -hex 32` |
+| `GROQ_API_KEY` | From [console.groq.com](https://console.groq.com) — leave empty to run without AI |
+| `CLIENT_URL` | Your Vercel frontend URL, e.g. `https://taskflow.vercel.app` |
+| `NODE_ENV` | `production` |
+
+4. The build command (`render.yaml` line 7) runs `npx prisma migrate deploy` automatically — **never** `migrate dev` or `db push` in production.
+5. Health check: `GET /api/health` → `{ status: "ok", ai: true|false }`.
+
+### Vercel (client)
+
+1. Import this repo in [Vercel](https://vercel.com).
+2. Set **Root Directory** to `taskflow/client`.
+3. Add environment variable `VITE_API_URL` = your production Render API URL.
+4. `taskflow/client/vercel.json` handles SPA rewrites automatically.
 
 ---
 
-## 🚢 Production Deployment
+## Security Notes
 
-### Backend on Render
-1. Push this repository to GitHub.
-2. In [Render](https://render.com), create a new **Blueprint** and select this repository.
-3. Render reads `render.yaml`, spins up a PostgreSQL 15 database, applies Prisma migrations, and deploys the Node.js API with health checks enabled at `/api/health`.
-
-### Frontend on Vercel
-1. In [Vercel](https://vercel.com), import this repository.
-2. Set root directory to `taskflow/client`.
-3. Set environment variable `VITE_API_URL` to your production Render API URL (e.g. `https://taskflow-api.onrender.com/api`).
-4. Vercel automatically applies SPA rewrites from `taskflow/client/vercel.json`.
+- **JWT** — 15-minute access tokens in memory; 7-day rotating refresh tokens stored as SHA-256 hashes in the database (`httpOnly Secure SameSite=strict` cookie). Logout and password change revoke all refresh tokens.
+- **Cookies** — `Secure` + `httpOnly` + `SameSite=strict` enforced in production. `trust proxy` enabled on Render.
+- **Rate limiting** — 5 login attempts/min per IP; 30 AI calls/user/hour; 5 weekly summaries/project/hour.
+- **CORS** — Restricted to `CLIENT_URL` only; no wildcard in production.
+- **Env validation** — On startup in `NODE_ENV=production`, the server refuses to start if `JWT_ACCESS_SECRET` or `JWT_REFRESH_SECRET` are missing, shorter than 32 characters, or contain placeholder text.
+- **AI isolation** — The AI module has no Prisma access and never writes data. User text is wrapped in a delimited block; the system prompt labels it as data, not instructions.
+- **Error responses** — Stack traces are never sent to the client in production; they are logged server-side only (pino-compatible structured logger).
+- **Logging** — Only method, path, status, and duration are logged. Request bodies, tokens, and AI prompt text are never logged.

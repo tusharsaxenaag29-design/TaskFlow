@@ -110,7 +110,7 @@ export default function TaskModal({ task = null, defaultColumnId = null, initial
       }
       onClose();
     } catch (err) {
-      console.error('Failed to save task:', err);
+      toast.error('Failed to save task.');
     } finally {
       setIsSubmitting(false);
     }
@@ -133,7 +133,7 @@ export default function TaskModal({ task = null, defaultColumnId = null, initial
       setComments([newComment, ...comments]);
       setCommentText('');
     } catch (err) {
-      console.error('Failed to add comment:', err);
+      toast.error('Failed to post comment.');
     }
   };
 
@@ -142,7 +142,7 @@ export default function TaskModal({ task = null, defaultColumnId = null, initial
       await deleteComment(commentId);
       setComments((prev) => prev.filter((c) => c.id !== commentId));
     } catch (err) {
-      console.error('Failed to delete comment:', err);
+      toast.error('Failed to delete comment.');
     }
   };
 

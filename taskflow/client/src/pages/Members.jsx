@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { Users, UserPlus, Trash2, ShieldCheck, User as UserIcon, AlertCircle } from 'lucide-react';
 import { useProjectStore } from '../store/projectStore.js';
 import { useAuthStore } from '../store/authStore.js';
+import { toast } from '../store/toastStore.js';
 import { getInitials } from '../utils/date.js';
 
 export default function Members() {
@@ -39,7 +40,7 @@ export default function Members() {
       try {
         await removeMember(currentProject.id, userId);
       } catch (err) {
-        console.error(err);
+        toast.error('Failed to remove member.');
       }
     }
   };

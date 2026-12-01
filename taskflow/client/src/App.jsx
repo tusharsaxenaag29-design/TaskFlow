@@ -15,6 +15,7 @@ import Dashboard from './pages/Dashboard.jsx';
 import Activity from './pages/Activity.jsx';
 import Members from './pages/Members.jsx';
 import Profile from './pages/Profile.jsx';
+import NotFound from './pages/NotFound.jsx';
 
 // Protected Route Guard
 function ProtectedLayout() {
@@ -64,7 +65,7 @@ function ProtectedLayout() {
             <Route path="/projects/:id/activity" element={<Activity />} />
             <Route path="/projects/:id/members" element={<Members />} />
             <Route path="/profile" element={<Profile />} />
-            <Route path="*" element={<Navigate to="/projects" replace />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
       </div>

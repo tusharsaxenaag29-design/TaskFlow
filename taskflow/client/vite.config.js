@@ -9,9 +9,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'masked-icon.svg'],
       manifest: {
-        name: 'TaskFlow - Team Kanban & AI Assistant',
+        name: 'TaskFlow',
         short_name: 'TaskFlow',
-        description: 'AI-assisted team project & task management board',
+        description: 'Collaborative team Kanban board with intelligent task assistance',
         theme_color: '#4f46e5',
         background_color: '#0f172a',
         display: 'standalone',

@@ -277,8 +277,7 @@ export const useProjectStore = create((set, get) => ({
         position: destIndex
       });
     } catch (err) {
-      // Rollback to previous state and explain why
-      console.error('Failed to persist task move:', err);
+      // Rollback to previous state
       set((s) => ({
         currentProject: {
           ...s.currentProject,

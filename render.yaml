@@ -25,9 +25,9 @@ services:
       - key: GROQ_API_KEY
         sync: false
       - key: GROQ_MODEL
-        value: llama-3.3-70b-versatile
+        value: openai/gpt-oss-20b
       - key: GROQ_MODEL_SUMMARY
-        value: llama-3.3-70b-versatile
+        value: openai/gpt-oss-120b
       - key: AI_ENABLED
         value: "true"
       - key: AI_RATE_LIMIT_PER_HOUR

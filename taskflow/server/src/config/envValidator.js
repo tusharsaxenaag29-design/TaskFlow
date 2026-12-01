@@ -24,8 +24,8 @@ export function validateEnvironment() {
       JWT_ACCESS_SECRET: process.env.JWT_ACCESS_SECRET || 'dev-jwt-access-secret-taskflow-min-32-chars-long!',
       JWT_REFRESH_SECRET: process.env.JWT_REFRESH_SECRET || 'dev-jwt-refresh-secret-taskflow-min-32-chars-long!',
       GROQ_API_KEY: process.env.GROQ_API_KEY || '',
-      GROQ_MODEL: process.env.GROQ_MODEL || 'llama-3.3-70b-versatile',
-      GROQ_MODEL_SUMMARY: process.env.GROQ_MODEL_SUMMARY || 'llama-3.3-70b-versatile',
+      GROQ_MODEL: process.env.GROQ_MODEL || 'openai/gpt-oss-20b',
+      GROQ_MODEL_SUMMARY: process.env.GROQ_MODEL_SUMMARY || 'openai/gpt-oss-120b',
       AI_ENABLED: process.env.AI_ENABLED === 'true' || process.env.AI_ENABLED === true,
       AI_RATE_LIMIT_PER_HOUR: parseInt(process.env.AI_RATE_LIMIT_PER_HOUR || '30', 10),
       SERVE_DOCS: process.env.SERVE_DOCS === 'true'
@@ -51,8 +51,8 @@ export function validateEnvironment() {
       'JWT_REFRESH_SECRET must not contain default or placeholder values'
     ),
     GROQ_API_KEY: z.string().optional().default(''),
-    GROQ_MODEL: z.string().default('llama-3.3-70b-versatile'),
-    GROQ_MODEL_SUMMARY: z.string().default('llama-3.3-70b-versatile'),
+    GROQ_MODEL: z.string().default('openai/gpt-oss-20b'),
+    GROQ_MODEL_SUMMARY: z.string().default('openai/gpt-oss-120b'),
     AI_ENABLED: z.coerce.boolean().default(true),
     AI_RATE_LIMIT_PER_HOUR: z.coerce.number().default(30),
     SERVE_DOCS: z.coerce.boolean().default(false)

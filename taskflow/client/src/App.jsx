@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuthStore } from './store/authStore.js';
 import { useProjectStore } from './store/projectStore.js';
 import Navbar from './components/Navbar.jsx';
@@ -23,6 +23,7 @@ function ProtectedLayout() {
   const { fetchProjects } = useProjectStore();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (isAuthenticated) {
@@ -46,18 +47,18 @@ function ProtectedLayout() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+    <div className="h-screen flex flex-col overflow-hidden bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
       <Navbar onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 flex min-h-0 overflow-hidden">
         <Sidebar
           isOpen={sidebarOpen}
           onClose={() => setSidebarOpen(false)}
           onOpenNewProjectModal={() => {
             setSidebarOpen(false);
-            window.location.href = '/projects';
+            navigate('/projects');
           }}
         />
-        <main className="flex-1 overflow-y-auto">
+        <main className="flex-1 min-w-0 h-full overflow-y-auto overflow-x-hidden">
           <Routes>
             <Route path="/projects" element={<Projects />} />
             <Route path="/projects/:id" element={<Board />} />

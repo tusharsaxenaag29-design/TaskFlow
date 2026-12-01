@@ -15,16 +15,16 @@ export default function FilterBar() {
     Boolean(filters.label);
 
   return (
-    <div className="flex flex-wrap items-center gap-2.5 py-2 px-1 text-sm">
+    <div className="flex flex-wrap items-center gap-2 py-0.5 text-sm min-w-0">
       {/* Search Bar */}
-      <div className="relative min-w-[200px] flex-1 max-w-xs">
-        <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+      <div className="relative min-w-[160px] flex-1 max-w-xs">
+        <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
         <input
           type="text"
           value={filters.search}
           onChange={(e) => setFilters({ search: e.target.value })}
           placeholder="Filter tasks..."
-          className="w-full pl-8 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="w-full h-8 pl-8 pr-7 text-xs rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/70"
         />
         {filters.search && (
           <button

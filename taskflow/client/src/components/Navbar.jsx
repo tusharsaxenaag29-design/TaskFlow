@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Sun, Moon, Menu, Layout, User as UserIcon, LogOut, ChevronDown } from 'lucide-react';
+import { Sun, Moon, Menu, Layout, User as UserIcon, LogOut, ChevronDown, ChevronRight } from 'lucide-react';
 import { useAuthStore } from '../store/authStore.js';
 import { useThemeStore } from '../store/themeStore.js';
 import { useProjectStore } from '../store/projectStore.js';
@@ -11,7 +11,18 @@ export default function Navbar({ onToggleSidebar }) {
   const { theme, toggleTheme } = useThemeStore();
   const { currentProject } = useProjectStore();
   const [showUserMenu, setShowUserMenu] = useState(false);
+  const menuRef = useRef(null);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setShowUserMenu(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const handleLogout = async () => {
     await logout();
@@ -19,9 +30,9 @@ export default function Navbar({ onToggleSidebar }) {
   };
 
   return (
-    <header className="h-14 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-40 px-4 flex items-center justify-between">
+    <header className="h-14 shrink-0 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md z-40 px-4 sm:px-5 flex items-center justify-between gap-3">
       {/* Left: Mobile hamburger & Logo & Current Project */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2.5 min-w-0">
         <button
           type="button"
           onClick={onToggleSidebar}
@@ -31,16 +42,17 @@ export default function Navbar({ onToggleSidebar }) {
           <Menu className="w-5 h-5" />
         </button>
 
-        <Link to="/projects" className="flex items-center gap-2 font-bold text-slate-900 dark:text-white tracking-tight">
-          <div className="w-7 h-7 rounded-lg bg-indigo-600 flex items-center justify-center text-white shadow-sm">
-            <Layout className="w-4 h-4" />
+        <Link to="/projects" className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white tracking-tight shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-sm">
+            <Layout className="w-3.5 h-3.5" />
           </div>
-          <span className="text-base font-extrabold hidden sm:inline-block">TaskFlow</span>
+          <span className="text-[15px] font-bold tracking-tight hidden sm:inline-block">TaskFlow</span>
         </Link>
 
         {currentProject && (
-          <div className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 pl-2 border-l border-slate-200 dark:border-slate-800">
-            <span className="font-semibold text-slate-800 dark:text-slate-200 truncate max-w-[160px] sm:max-w-[220px]">
+          <div className="flex items-center gap-1.5 text-xs text-slate-400 dark:text-slate-500 min-w-0">
+            <ChevronRight className="w-3.5 h-3.5 shrink-0 hidden sm:block" />
+            <span className="font-medium text-slate-700 dark:text-slate-200 truncate max-w-[150px] sm:max-w-[260px]">
               {currentProject.name}
             </span>
           </div>
@@ -48,32 +60,35 @@ export default function Navbar({ onToggleSidebar }) {
       </div>
 
       {/* Right: Theme Toggle & User Avatar Menu */}
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1.5 shrink-0">
         {/* Dark / Light Mode Toggle */}
         <button
           type="button"
           onClick={toggleTheme}
           aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-          className="p-2 rounded-lg text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/80 transition"
         >
           {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
         </button>
 
         {/* User Menu */}
-        <div className="relative">
+        <div className="relative" ref={menuRef}>
           <button
             type="button"
             onClick={() => setShowUserMenu(!showUserMenu)}
             aria-label="User account menu"
-            className="flex items-center gap-2 p-1 pl-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 transition border border-transparent hover:border-slate-200 dark:hover:border-slate-700"
+            className="flex items-center gap-2 py-1 pl-1 pr-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800/80 transition border border-transparent hover:border-slate-200 dark:hover:border-slate-700"
           >
             <div
               style={{ backgroundColor: user?.avatarColor || '#6366f1' }}
-              className="w-7 h-7 rounded-full flex items-center justify-center font-bold text-white text-xs shadow-xs"
+              className="w-7 h-7 rounded-full flex items-center justify-center font-semibold text-white text-[11px] ring-2 ring-white dark:ring-slate-950"
             >
               {getInitials(user?.name)}
             </div>
-            <ChevronDown className="w-3.5 h-3.5 text-slate-400 mr-1 hidden sm:block" />
+            <span className="text-xs font-medium text-slate-700 dark:text-slate-300 hidden md:inline-block max-w-[120px] truncate">
+              {user?.name}
+            </span>
+            <ChevronDown className="w-3.5 h-3.5 text-slate-400 hidden sm:block" />
           </button>
 
           {showUserMenu && (

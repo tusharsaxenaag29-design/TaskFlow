@@ -28,10 +28,10 @@ export default function TaskCard({ task, index, onSelectTask }) {
           {...provided.draggableProps}
           {...provided.dragHandleProps}
           onClick={() => onSelectTask(task)}
-          className={`group relative bg-white dark:bg-slate-900 p-3.5 rounded-lg border text-left cursor-pointer transition-all duration-150 ${
+          className={`group relative bg-white dark:bg-slate-900 p-3 rounded-xl border text-left cursor-pointer transition-all duration-150 min-w-0 ${
             snapshot.isDragging
-              ? 'shadow-2xl border-indigo-500 scale-[1.02] rotate-1 z-30'
-              : 'border-slate-200/90 dark:border-slate-800 shadow-sm hover:border-slate-300 dark:hover:border-slate-700 hover:shadow'
+              ? 'shadow-2xl border-indigo-500 scale-[1.02] z-30'
+              : 'border-slate-200/90 dark:border-slate-800 shadow-xs hover:border-indigo-300 dark:hover:border-indigo-700/70 hover:shadow-md'
           }`}
         >
           {/* Card header: Labels & "Move to..." menu */}
@@ -91,7 +91,7 @@ export default function TaskCard({ task, index, onSelectTask }) {
           </div>
 
           {/* Task Title */}
-          <h4 className="text-sm font-medium text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug">
+          <h4 className="text-[13px] font-medium text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug break-words">
             {task.title}
           </h4>
 

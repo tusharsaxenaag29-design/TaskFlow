@@ -54,7 +54,7 @@ export default function Sidebar({ isOpen, onClose, onOpenNewProjectModal }) {
 
       {/* Sidebar Container */}
       <aside
-        className={`fixed md:sticky top-14 bottom-0 left-0 z-40 w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 flex flex-col transition-transform duration-200 ease-in-out md:translate-x-0 h-[calc(100vh-3.5rem)] ${
+        className={`fixed md:static inset-y-0 top-14 md:top-0 left-0 z-40 w-60 shrink-0 border-r border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-950 flex flex-col transition-transform duration-200 ease-in-out md:translate-x-0 h-[calc(100vh-3.5rem)] md:h-full ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >

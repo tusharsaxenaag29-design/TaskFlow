@@ -41,21 +41,21 @@ export default function QuickAddBar({ onDraftReady, onFallbackManual }) {
           onChange={(e) => setText(e.target.value)}
           disabled={isLoading}
           placeholder='Try AI Quick-Add: "Fix login bug, high priority, assign to Tushar, due Friday"'
-          className="w-full pl-10 pr-28 py-2.5 text-xs sm:text-sm rounded-xl border border-slate-300/80 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-xs"
+          className="w-full pl-9 pr-20 py-2 text-xs sm:text-[13px] rounded-lg border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/70 shadow-xs"
         />
 
-        <div className="absolute right-2 flex items-center gap-1.5">
+        <div className="absolute right-1.5 flex items-center gap-1.5">
           <button
             type="submit"
             disabled={!text.trim() || isLoading}
-            className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 transition shadow-xs"
+            className="flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 transition"
           >
             <span>Add</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
       </form>
-      <p className="mt-1 text-[11px] text-slate-400 dark:text-slate-500 px-1">
+      <p className="mt-1 text-[11px] text-slate-400 dark:text-slate-500 px-0.5 hidden sm:block">
         Prompt is processed by Groq LLM · Nothing is saved until you review and confirm.
       </p>
     </div>

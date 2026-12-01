@@ -25,15 +25,24 @@ export default function Column({ column, onSelectTask, onAddTask }) {
     deleteColumn(column.id);
   };
 
+  const getStatusDotClass = (name = '') => {
+    const n = name.toLowerCase();
+    if (n.includes('done') || n.includes('complete')) return 'bg-emerald-500';
+    if (n.includes('progress') || n.includes('review')) return 'bg-indigo-500';
+    if (n.includes('todo') || n.includes('to do')) return 'bg-sky-500';
+    return 'bg-slate-400';
+  };
+
   return (
-    <div className="flex-shrink-0 w-80 max-w-[85vw] flex flex-col bg-slate-100/80 dark:bg-slate-900/60 rounded-xl border border-slate-200/80 dark:border-slate-800/80 max-h-[calc(100vh-12rem)]">
+    <div className="w-full min-w-0 flex flex-col bg-slate-100/80 dark:bg-slate-900/60 rounded-xl border border-slate-200/80 dark:border-slate-800/80 lg:h-full lg:min-h-0 max-h-[70vh] lg:max-h-full">
       {/* Column Header */}
-      <div className="flex items-center justify-between px-3.5 py-3 border-b border-slate-200/70 dark:border-slate-800">
-        <div className="flex items-center gap-2">
-          <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-200">
+      <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-slate-200/70 dark:border-slate-800/80 shrink-0">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className={`w-2 h-2 rounded-full shrink-0 ${getStatusDotClass(column.name)}`} />
+          <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-700 dark:text-slate-200 truncate">
             {column.name}
           </h3>
-          <span className="px-2 py-0.5 text-xs font-semibold rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+          <span className="px-1.5 py-0.5 text-[11px] font-semibold rounded-md bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-400 tabular-nums shrink-0">
             {column.tasks.length}
           </span>
         </div>
